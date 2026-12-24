@@ -1,0 +1,7 @@
+/* PWA controls follow the existing chat palette and remain visually secondary. */
+.install-app-button { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 11px; border:1px solid #edd8d9; border-radius:999px; background:#fff8f8; color:#a84057; font:600 11px 'DM Sans',sans-serif; white-space:nowrap; cursor:pointer; transition:background .2s,transform .2s; }
+.install-app-button:hover { transform:translateY(-1px); background:#ffeff1; }
+.welcome-install { display:flex; justify-content:center; margin-top:15px; }
+.offline-banner { display:flex; align-items:center; gap:8px; padding:8px 18px; border-bottom:1px solid #f3d9d8; color:#8d4650; background:#fff0f1; font-size:11px; line-height:1.4; }
+.offline-banner svg { flex:none; }
+@media(max-width:620px) { .site-actions .install-app-button { padding:8px; }.site-actions .install-app-button span { display:none; } }

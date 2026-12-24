@@ -1,0 +1,23 @@
+{
+  "name": "Ezz & Nourhan",
+  "short_name": "Ezz & Nourhan",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff0f3",
+  "theme_color": "#ff4d6d",
+  "icons": [
+    {
+      "src": "/icons/heart-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/heart-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

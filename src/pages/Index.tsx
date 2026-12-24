@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Heart, LockKeyhole, MessageCircleHeart } from "lucide-react";
+import InstallAppButton from "@/components/InstallAppButton";
 import "./chat.css";
 
 export type Person = "Ezz" | "Nourhan";
@@ -32,6 +33,7 @@ export default function Index() {
           <button className="name-choice ezz-choice" onClick={() => choose("Ezz")}><span className="person-emoji">❤️</span><span><strong>Ezz</strong><small>Come on in</small></span><ArrowUpRight size={18} /></button>
           <button className="name-choice nourhan-choice" onClick={() => choose("Nourhan")}><span className="person-emoji">💗</span><span><strong>Nourhan</strong><small>Your place is here</small></span><ArrowUpRight size={18} /></button>
         </div>
+        <div className="welcome-install"><InstallAppButton /></div>
         <p className="privacy-note"><LockKeyhole size={14} /> Name selection is remembered on this device, but it does not verify identity or protect chat privacy. Anyone who can open this site can choose either name and view or send messages.</p>
       </section>
     </main>
@@ -41,7 +43,7 @@ export default function Index() {
     <main className="site-shell">
       <header className="site-toolbar">
         <a className="site-brand" href="/ana-w-el-nona.html"><Heart size={17} fill="currentColor" /> ana w el nona</a>
-        <div className="site-actions"><span className="signed-in-pill"><span>{person === "Ezz" ? "❤️" : "💗"}</span>{person}</span><Link className="chat-nav-link" to="/chat"><MessageCircleHeart size={17} /> Our Private Chat ❤️</Link><button className="switch-button" onClick={switchAccount}>Switch name</button></div>
+        <div className="site-actions"><span className="signed-in-pill"><span>{person === "Ezz" ? "❤️" : "💗"}</span>{person}</span><Link className="chat-nav-link" to="/chat"><MessageCircleHeart size={17} /> Our Private Chat ❤️</Link><InstallAppButton /><button className="switch-button" onClick={switchAccount}>Switch name</button></div>
       </header>
       <iframe title="ana w el nona — Ezz & Nourhan" src="/ana-w-el-nona.html" className="original-site-frame" />
     </main>

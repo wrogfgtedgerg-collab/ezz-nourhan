@@ -16,6 +16,7 @@ export default function Chat() {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [connected, setConnected] = useState(false);
+  const [isOffline, setIsOffline] = useState(!navigator.onLine);
   const [otherOnline, setOtherOnline] = useState(false);
   const [typing, setTyping] = useState(false);
   const [error, setError] = useState("");
@@ -23,6 +24,16 @@ export default function Chat() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const typingTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const updateOnline = () => setIsOffline(!navigator.onLine);
+    window.addEventListener("online", updateOnline);
+    window.addEventListener("offline", updateOnline);
+    return () => {
+      window.removeEventListener("online", updateOnline);
+      window.removeEventListener("offline", updateOnline);
+    };
+  }, []);
 
   useEffect(() => {
     if (!person) return;
@@ -116,6 +127,7 @@ export default function Chat() {
     <header className="chat-topbar"><Link to="/" className="back-home"><ArrowLeft size={17} /> <span>Back home</span></Link><div className="chat-title"><span className="chat-title-icon"><MessageCircleHeart size={18} /></span><span><strong>Our Private Chat</strong><small>just us, in our little corner</small></span></div><button className="notify-button" onClick={enableNotifications} title="Enable message notifications"><Heart size={16} fill={notifications ? "currentColor" : "none"} /><span>{notifications ? "On" : "Notify me"}</span></button></header>
     <section className="conversation-card">
       <div className="conversation-heading"><div className="couple-avatars"><span className="avatar ezz-avatar">❤️</span><span className="avatar nourhan-avatar">💗</span></div><div className="conversation-names"><strong>Ezz <i>×</i> Nourhan</strong><span className="presence-line"><b className={otherOnline ? "presence-dot online" : "presence-dot"} />{connected ? otherOnline ? "They’re here now" : "Here whenever you are" : "Connecting…"}</span></div><div className="connection-label">{connected ? <><Wifi size={14} /> Connected</> : <><WifiOff size={14} /> Reconnecting</>}</div></div>
+      {isOffline && <div className="offline-banner" role="status"><WifiOff size={14} /> You are offline. Messages aren’t saved or sent until your connection returns.</div>}
       <div className="message-list">
         {loading ? <div className="chat-loading"><span className="loader-heart">♥</span><p>Opening your little conversation…</p></div> : messages.length === 0 ? <div className="empty-chat"><div className="empty-art"><span className="heart-left">❤️</span><span className="letter">💌</span><span className="heart-right">💗</span></div><h2>Your story starts here</h2><p>Send the first little note to make this space yours.</p></div> : messages.map((message) => {
           const mine = message.sender_id === ownId;

@@ -1,41 +1,16 @@
-const CACHE_NAME = "ezz-nourhan-shell-v2";
+const CACHE_NAME = "ezz-nourhan-shell-v3";
 const SHELL = [
   "/",
   "/index.html",
   "/manifest.json",
-  "/icons/ezz-nourhan-photo.jpg",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/apple-touch-icon.png",
   "/ana-w-el-nona.html",
 ];
 
-async function makePngIcon(size) {
-  const cache = await caches.open(CACHE_NAME);
-  const cached = await cache.match(`/icons/icon-${size}.png`);
-  if (cached) return cached;
-
-  const source = await cache.match("/icons/ezz-nourhan-photo.jpg");
-  if (!source) throw new Error("PWA icon source is not cached");
-  const bitmap = await createImageBitmap(await source.blob());
-  const canvas = new OffscreenCanvas(size, size);
-  const context = canvas.getContext("2d");
-  if (!context) throw new Error("Canvas is unavailable");
-  const scale = Math.max(size / bitmap.width, size / bitmap.height);
-  const width = bitmap.width * scale;
-  const height = bitmap.height * scale;
-  context.drawImage(bitmap, (size - width) / 2, (size - height) / 2, width, height);
-  bitmap.close();
-  const blob = await canvas.convertToBlob({ type: "image/png" });
-  const response = new Response(blob, { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" } });
-  await cache.put(`/icons/icon-${size}.png`, response.clone());
-  return response;
-}
-
 self.addEventListener("install", (event) => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(SHELL);
-    await Promise.all([makePngIcon(192), makePngIcon(512)]);
-    await self.skipWaiting();
-  })());
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -46,12 +21,6 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
-
-  const iconMatch = url.pathname.match(/^\/icons\/icon-(192|512)\.png$/);
-  if (iconMatch) {
-    event.respondWith(makePngIcon(Number(iconMatch[1])));
-    return;
-  }
 
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).then((response) => {

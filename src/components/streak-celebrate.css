@@ -1,0 +1,2 @@
+.hamster-celebrate .hamster-svg { animation:hamster-cheer .45s ease-in-out 4 alternate; }
+@keyframes hamster-cheer { to { transform:translateY(-6px) rotate(5deg) scale(1.04); } }
